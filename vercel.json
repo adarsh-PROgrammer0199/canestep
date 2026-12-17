@@ -1,0 +1,15 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "redirects": [
+    { "source": "/home", "destination": "/", "permanent": true },
+    { "source": "/old-home", "destination": "/", "permanent": true },
+    { "source": "/privacy-policy", "destination": "/privacy", "permanent": true },
+    { "source": "/cookies", "destination": "/privacy", "permanent": true },
+    { "source": "/support", "destination": "/contact", "permanent": true }
+  ],
+  "rewrites": [
+    { "source": "/((?!api/|assets/|src/assets/|favicon\\.svg|og-canestep\\.jpg|robots\\.txt|sitemap\\.xml).*)", "destination": "/index.html" }
+  ]
+}

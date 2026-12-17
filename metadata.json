@@ -1,0 +1,10 @@
+{
+  "name": "Canestep — Calmstep Walking Canes",
+  "description": "Supportive walking canes with warm path lighting and tactile guidance for older adults living with low vision or blindness.",
+  "requestFramePermissions": [
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

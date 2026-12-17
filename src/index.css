@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+:root {
+  --cs-bg: #0e1526;
+  --cs-surface: #141d33;
+  --cs-surface-alt: #1b2744;
+  --cs-ink: #efe7d8;
+  --cs-soft: rgba(239, 231, 216, 0.8);
+  --cs-muted: rgba(239, 231, 216, 0.62);
+  --cs-border: rgba(239, 231, 216, 0.16);
+  --cs-accent: #ffd9a6;
+  --cs-accent-hover: #ffe6c2;
+  --cs-accent-ink: #0e1526;
+  --cs-scale: 1;
+}
+
+[data-contrast="high"] {
+  --cs-bg: #fbf7ef;
+  --cs-surface: #ffffff;
+  --cs-surface-alt: #efe6d5;
+  --cs-ink: #090e1a;
+  --cs-soft: #1e2638;
+  --cs-muted: #3b4459;
+  --cs-border: rgba(9, 14, 26, 0.24);
+  --cs-accent: #9a4a00;
+  --cs-accent-hover: #7c3b00;
+  --cs-accent-ink: #ffffff;
+}
+
+html {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  background-color: var(--cs-bg);
+  color: var(--cs-ink);
+  font-size: calc(16px * var(--cs-scale));
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.font-display {
+  font-family: "Fraunces", Georgia, serif;
+}
+
+.font-mono-tabular {
+  font-family: "JetBrains Mono", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Deliberate accessible button primitives */
+.cs-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 12px 24px;
+  border-radius: 12px;
+  border: 1px solid var(--cs-accent);
+  background-color: var(--cs-accent);
+  color: var(--cs-accent-ink);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 120ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cs-btn-primary:hover {
+  background-color: var(--cs-accent-hover);
+  box-shadow: 0 8px 24px -8px rgba(255, 217, 166, 0.35);
+}
+
+.cs-btn-primary:active {
+  transform: scale(0.98);
+}
+
+.cs-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 12px 24px;
+  border-radius: 12px;
+  border: 1.5px solid var(--cs-border);
+  background-color: var(--cs-surface);
+  color: var(--cs-ink);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 120ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cs-btn-secondary:hover {
+  border-color: var(--cs-accent);
+  background-color: var(--cs-surface-alt);
+}
+
+.cs-btn-secondary:active {
+  transform: scale(0.98);
+}
+
+/* Deliberate custom range slider */
+.cs-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 12px;
+  border-radius: 6px;
+  background: var(--cs-bg);
+  border: 1px solid var(--cs-border);
+  cursor: pointer;
+}
+
+.cs-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--cs-accent);
+  border: 2px solid var(--cs-bg);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+}
+
+.cs-range::-moz-range-thumb {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--cs-accent);
+  border: 2px solid var(--cs-bg);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--cs-accent);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -120px;
+  z-index: 100;
+  padding: 12px 24px;
+  border-radius: 12px;
+  background: var(--cs-accent);
+  color: var(--cs-accent-ink);
+  font-weight: 700;
+  transition: top 0.15s ease;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
